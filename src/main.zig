@@ -3,6 +3,7 @@ const Io = std.Io;
 const ArrayList = std.ArrayList;
 const allocator = std.heap.page_allocator;
 const p2 = @import("problem2_second_half.zig");
+const p3 = @import("problem3.zig");
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
@@ -17,7 +18,7 @@ pub fn main(init: std.process.Init) !void {
     const file_content = try reader.allocRemaining(allocator, .unlimited);
     defer allocator.free(file_content);
 
-    const final_ans: u64 = try p2.solve(file_content);
+    const final_ans: u64 = try p3.solve_second_half(file_content);
 
     var write_file = try std.Io.Dir.cwd().createFile(io, "output.txt", .{});
     defer write_file.close(io);
