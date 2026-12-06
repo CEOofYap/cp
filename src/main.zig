@@ -6,6 +6,7 @@ const p2 = @import("problem2_second_half.zig");
 const p3 = @import("problem3.zig");
 const aoc_2026_p1 = @import("./advent-of-code2026//problem1.zig");
 const aoc_2026_p2 = @import("./advent-of-code2026//problem2.zig");
+const aoc_2026_p3 = @import("./advent-of-code2026///problem3.zig");
 
 pub fn main(init: std.process.Init) !void {
     const io = init.io;
@@ -20,7 +21,7 @@ pub fn main(init: std.process.Init) !void {
     const file_content = try reader.allocRemaining(allocator, .unlimited);
     defer allocator.free(file_content);
 
-    const final_ans: u64 = try aoc_2026_p2.solve_second_part(file_content);
+    const final_ans: u64 = try aoc_2026_p3.solve_second_half(file_content, allocator, io);
 
     var write_file = try std.Io.Dir.cwd().createFile(io, "output.txt", .{});
     defer write_file.close(io);
